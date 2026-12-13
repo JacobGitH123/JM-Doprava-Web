@@ -88,7 +88,7 @@ p{margin:0 0 1em;max-width:60ch}
 
 /* ===== Hero ===== */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:var(--night);overflow:hidden;isolation:isolate}
-.slides{position:absolute;inset:0;z-index:-2}
+.slides{position:absolute;inset:-24px;z-index:-2;transition:transform .9s var(--ease)}
 .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.14);transition:opacity 1.6s ease,transform 9s linear}
 .slides img.on{opacity:1;transform:scale(1.02)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
@@ -100,16 +100,35 @@ p{margin:0 0 1em;max-width:60ch}
 .hero h1{font-size:clamp(58px,9vw,148px);font-weight:900;text-transform:uppercase;line-height:.88}
 .hero h1 .l1{display:block;animation:rise 1s var(--ease) .15s both}
 
-/* Split-flap tabule */
-.board{display:flex;gap:clamp(3px,.45vw,6px);margin-top:clamp(10px,1.2vw,16px);animation:rise 1s var(--ease) .35s both}
-.flap{position:relative;width:clamp(26px,5.6vw,84px);height:clamp(40px,8.2vw,122px);border-radius:clamp(4px,.6vw,9px);background:linear-gradient(180deg,rgba(30,46,59,.92) 0 50%,rgba(23,37,49,.92) 50% 100%);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06),0 14px 30px -14px rgba(0,0,0,.7);display:grid;place-items:center;overflow:hidden}
-.flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:rgba(5,12,18,.85)}
-.flap span{font-family:var(--cond);font-weight:700;font-size:clamp(30px,6.4vw,98px);line-height:1;color:#F3F7F8}
-.flap.blank{background:rgba(255,255,255,.02);box-shadow:none;border:1px dashed rgba(255,255,255,.09);backdrop-filter:none}
-.flap.blank::after{display:none}
-.flap.tick span{animation:flip .09s linear}
-.flap.done span{color:var(--teal-l)}
-@keyframes flip{0%{transform:scaleY(1)}50%{transform:scaleY(.1);filter:brightness(.6)}100%{transform:scaleY(1)}}
+/* Cíl cesty – písmena přijíždějí jako auto */
+.dest{display:block;color:var(--teal-l);white-space:nowrap;min-height:.9em;text-shadow:0 0 40px rgba(43,181,169,.35);animation:rise 1s var(--ease) .3s both}
+.dest .ch{display:inline-block;will-change:transform,filter,opacity;transition:transform .7s var(--ease),opacity .55s ease,filter .55s ease;transition-delay:calc(var(--i) * 32ms)}
+.dest .sp{display:inline-block;width:.24em}
+.dest.pre .ch{opacity:0;transform:translateX(1.2em) skewX(-22deg);filter:blur(14px)}
+.dest.out .ch{opacity:0;transform:translateX(-1.4em) skewX(-22deg);filter:blur(14px);transition-duration:.45s,.35s,.35s}
+
+/* Trasa z Mostu */
+.trip{position:relative;max-width:640px;margin-top:clamp(26px,2.6vw,38px);padding-top:34px;animation:rise 1s var(--ease) .45s both}
+.trip-top{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:rgba(255,255,255,.7);margin-top:12px}
+.trip-top b{font-family:var(--cond);font-weight:800;font-size:30px;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.trip-top .to{display:flex;align-items:baseline;gap:8px}
+.trip-top .to small{font-size:13px;color:rgba(255,255,255,.5)}
+.road{position:relative;height:6px;border-radius:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 14px,transparent 14px 24px)}
+.road .trail{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:6px;background:linear-gradient(90deg,rgba(43,181,169,.2),var(--teal) 55%,var(--sun));box-shadow:0 0 18px rgba(43,181,169,.55)}
+.road .start,.road .pin{position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%}
+.road .start{left:-4px;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.15)}
+.road .pin{right:-4px;background:var(--sun);box-shadow:0 0 0 0 rgba(255,154,77,.6)}
+.road .pin.hit{animation:hit 1s ease-out}
+@keyframes hit{0%{box-shadow:0 0 0 0 rgba(255,154,77,.7)}100%{box-shadow:0 0 0 22px rgba(255,154,77,0)}}
+.van{position:absolute;left:0;bottom:7px;width:64px;height:30px;transform:translateX(-10px)}
+.van svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.van::after{content:"";position:absolute;right:-26px;top:13px;width:34px;height:10px;border-radius:50%;background:radial-gradient(ellipse at left,rgba(255,236,180,.85),rgba(255,236,180,0) 70%);opacity:.9}
+.van::before{content:"";position:absolute;right:100%;top:8px;width:0;height:14px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.55) 0 2px,transparent 2px 6px);-webkit-mask:linear-gradient(90deg,transparent,#000);mask:linear-gradient(90deg,transparent,#000);transition:width .4s ease}
+.van.moving::before{width:46px}
+.van.moving svg{animation:bump .22s ease-in-out infinite alternate}
+@keyframes bump{to{transform:translateY(-1px)}}
+.road.go .trail{transition:width 2.6s cubic-bezier(.55,.05,.25,1)}
+.road.go .van{transition:left 2.6s cubic-bezier(.55,.05,.25,1)}
 @keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 
 .hero-lead{font-size:clamp(18px,1.6vw,21px);color:rgba(255,255,255,.84);max-width:46ch;margin:30px 0 34px;animation:rise 1s var(--ease) .55s both}
@@ -387,8 +406,8 @@ footer{background:#070F15;color:rgba(255,255,255,.7);padding:100px 0 40px;font-s
   .track{padding:0 20px 24px}
   .slide img{height:auto;aspect-ratio:4/3}
   .slide figcaption{flex-direction:column;gap:0}
-  .flap{width:calc((100vw - 40px - 27px)/10);height:calc((100vw - 40px - 27px)/10*1.45)}
-  .flap span{font-size:calc((100vw - 40px - 27px)/10*1.1)}
+  .dest{font-size:calc((100vw - 40px)/6.4)}
+  .trip-top b{font-size:24px}
   .dots{display:none}
   .callbar{display:flex;gap:10px;position:fixed;left:12px;right:12px;bottom:12px;z-index:80;padding:8px;border-radius:999px;background:rgba(11,21,30,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 16px 40px -10px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .45s var(--ease)}
   .callbar.show{transform:none}
@@ -438,9 +457,16 @@ footer{background:#070F15;color:rgba(255,255,255,.7);padding:100px 0 40px;font-s
     <p class="kicker light">Autobusová doprava z Mostu · nonstop</p>
     <h1>
       <span class="l1">Odvezeme vás</span>
-      <span class="sr">kamkoli v Evropě</span>
-      <span class="board" id="board" aria-hidden="true"></span>
+      <span class="dest pre" id="dest">do Prahy</span>
     </h1>
+    <div class="trip" aria-hidden="true">
+      <div class="road" id="road">
+        <i class="trail" id="trail"></i>
+        <span class="start"></span><span class="pin" id="pin"></span>
+        <span class="van" id="van"><svg viewBox="0 0 64 30"><path d="M5 4h37c5 0 9 2 12 6l6 7v7a2 2 0 0 1-2 2H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z" fill="#F4F8F9"/><path d="M8 8h8v7H8zM19 8h8v7h-8zM30 8h8v7h-8zM41 8h3c3 0 5 1 7 3.5L54 15H41z" fill="#13222F"/><path d="M2 19h58" stroke="#2BB5A9" stroke-width="2.5"/><rect x="57" y="18.5" width="3.5" height="3" rx="1" fill="#FFE7A8"/><circle cx="15" cy="25.5" r="4.2" fill="#0B151E" stroke="#F4F8F9" stroke-width="2"/><circle cx="48" cy="25.5" r="4.2" fill="#0B151E" stroke="#F4F8F9" stroke-width="2"/></svg></span>
+      </div>
+      <div class="trip-top"><span>Most</span><span class="to"><small>cca</small><b><span id="km">0</span> km</b><span id="to">Praha</span></span></div>
+    </div>
     <p class="hero-lead">Okamžitě zajistíme přepravu 15 až 60 lidí na trasách, které si vyberete. Pro firmy, školy i sportovní kluby, pravidelně i jednorázově, po Česku i celé EU.</p>
     <div class="ctas">
       <a class="btn btn-teal" href="#poptavka">Objednat autobus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -772,31 +798,49 @@ footer{background:#070F15;color:rgba(255,255,255,.7);padding:100px 0 40px;font-s
   }
   go(0);
 
-  /* ---------- split-flap tabule ---------- */
-  var dests = ['NA ZÁPAS','DO PRÁCE','NA VÝLET','NA HORY','DO PRAHY','K MOŘI','DO VÍDNĚ','NA LYŽÁK','DO BERLÍNA','NA LETIŠTĚ'];
-  var N = 10, chars = 'ABCDEFGHIJKLMNOPRSTUVZÁÉÍŘŠŽĚ', board = document.getElementById('board'), tiles = [];
-  for(var i=0;i<N;i++){ var f=document.createElement('span'); f.className='flap'; f.innerHTML='<span></span>'; board.appendChild(f); tiles.push(f); }
-  function setTile(t, ch, done){
-    t.firstChild.textContent = ch === ' ' ? '' : ch;
-    t.classList.toggle('blank', ch === ' ');
-    t.classList.toggle('done', !!done);
-    t.classList.remove('tick'); void t.offsetWidth; t.classList.add('tick');
+  /* ---------- cíl cesty + jízda z Mostu ---------- */
+  var trips = [['do Prahy','Praha',85],['na letiště','Letiště Praha',95],['do Drážďan','Drážďany',90],['na hory','Krkonoše',220],['do Berlína','Berlín',280],['do Vídně','Vídeň',410],['do Mnichova','Mnichov',420],['k moři','Jadran',950]];
+  var dest = document.getElementById('dest'), road = document.getElementById('road'), trail = document.getElementById('trail'), van = document.getElementById('van'), kmEl = document.getElementById('km'), toEl = document.getElementById('to'), pin = document.getElementById('pin'), ti = 0;
+  function letters(word){
+    var out = '', i = 0;
+    word.toUpperCase().split('').forEach(function(ch){ out += ch === ' ' ? '<span class="sp"></span>' : '<span class="ch" style="--i:' + (i++) + '">' + ch + '</span>'; });
+    return out;
   }
-  function show(word, instant){
-    var w = word.padEnd(N,' ').slice(0,N);
-    tiles.forEach(function(t, idx){
-      var target = w[idx];
-      if(instant){ setTile(t, target, true); return; }
-      var steps = 4 + idx + Math.floor(Math.random()*3), n = 0;
-      (function step(){
-        if(n++ >= steps){ setTile(t, target, true); return; }
-        setTile(t, target === ' ' && n > steps-2 ? ' ' : chars[Math.floor(Math.random()*chars.length)]);
-        setTimeout(step, 55);
-      })();
+  function drive(t){
+    toEl.textContent = t[1];
+    road.classList.remove('go'); trail.style.width = '0'; van.style.left = '0'; kmEl.textContent = '0'; void road.offsetWidth;
+    if(reduce){ trail.style.width = '100%'; van.style.left = 'calc(100% - 54px)'; kmEl.textContent = t[2]; return; }
+    road.classList.add('go'); van.classList.add('moving');
+    requestAnimationFrame(function(){ trail.style.width = '100%'; van.style.left = 'calc(100% - 54px)'; });
+    var t0 = null;
+    requestAnimationFrame(function f(ts){
+      if(!t0) t0 = ts; var p = Math.min((ts - t0) / 2600, 1);
+      var e = p < .5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3)/2;
+      kmEl.textContent = Math.round(t[2] * e);
+      if(p < 1) requestAnimationFrame(f); else { van.classList.remove('moving'); pin.classList.remove('hit'); void pin.offsetWidth; pin.classList.add('hit'); }
     });
   }
-  var di = 0; show(dests[0], reduce);
-  if(!reduce){ setInterval(function(){ if(document.hidden) return; di = (di+1) % dests.length; show(dests[di]); }, 3200); }
+  function nextTrip(first){
+    var t = trips[ti];
+    function swap(){
+      dest.innerHTML = letters(t[0]); dest.classList.remove('out'); dest.classList.add('pre'); void dest.offsetWidth;
+      dest.classList.remove('pre'); drive(t);
+    }
+    if(first || reduce){ swap(); } else { dest.classList.add('out'); setTimeout(swap, 480); }
+    ti = (ti + 1) % trips.length;
+  }
+  nextTrip(true);
+  if(!reduce){ setInterval(function(){ if(!document.hidden) nextTrip(); }, 4600); }
+
+  /* ---------- pozadí se hýbe podle myši ---------- */
+  var hero = document.querySelector('.hero'), slidesEl = document.getElementById('slides');
+  if(!reduce && matchMedia('(pointer: fine)').matches){
+    hero.addEventListener('mousemove', function(e){
+      var x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+      slidesEl.style.transform = 'translate3d(' + (-x * 22) + 'px,' + (-y * 14) + 'px,0)';
+    });
+    hero.addEventListener('mouseleave', function(){ slidesEl.style.transform = ''; });
+  }
 
   /* ---------- marquee (zdvojení) ---------- */
   var mq = document.getElementById('mq'); mq.innerHTML += mq.innerHTML;
