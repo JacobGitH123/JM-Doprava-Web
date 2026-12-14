@@ -140,15 +140,6 @@ p{margin:0 0 1em;max-width:60ch}
 .scroll-hint::after{content:"";width:1px;height:70px;background:linear-gradient(rgba(255,255,255,.6),transparent);animation:drop 2s ease-in-out infinite}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-/* ===== Marquee ===== */
-.marquee{background:var(--night);color:#fff;overflow:hidden;padding:26px 0 30px;border-top:1px solid rgba(255,255,255,.07)}
-.marquee .row{display:flex;width:max-content;animation:slide 48s linear infinite}
-.marquee:hover .row{animation-play-state:paused}
-.marquee span{font-family:var(--cond);font-weight:900;text-transform:uppercase;font-size:clamp(44px,6vw,92px);line-height:1;padding-right:48px;white-space:nowrap;display:flex;align-items:center;gap:48px}
-.marquee span:nth-child(odd){color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.4)}
-.marquee span::after{content:"";width:16px;height:16px;border-radius:50%;background:var(--teal);flex:none}
-@keyframes slide{to{transform:translateX(-50%)}}
-
 /* ===== Sekce obecně ===== */
 .sec{padding:140px 0}
 .sec-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end;margin-bottom:60px}
@@ -396,7 +387,6 @@ footer{background:#070F15;color:rgba(255,255,255,.7);padding:100px 0 40px;font-s
   html{scroll-behavior:auto}
   .js .rv,.js .rv-img{opacity:1;transform:none;clip-path:none}
   .slides img{transform:none}
-  .marquee .row{transform:none}
 }
 </style>
 </head>
@@ -453,13 +443,6 @@ footer{background:#070F15;color:rgba(255,255,255,.7);padding:100px 0 40px;font-s
   </div>
   <div class="scroll-hint" aria-hidden="true">Scroll</div>
 </section>
-
-<!-- ============ MARQUEE ============ -->
-<div class="marquee" aria-hidden="true">
-  <div class="row" id="mq">
-    <span>Praha</span><span>Vídeň</span><span>Berlín</span><span>Alpy</span><span>Drážďany</span><span>Mnichov</span><span>Krkonoše</span><span>Letiště</span><span>Budapešť</span><span>Jadran</span>
-  </div>
-</div>
 
 <!-- ============ PRO KOHO ============ -->
 <section class="sec" id="pro-koho">
@@ -775,9 +758,6 @@ footer{background:#070F15;color:rgba(255,255,255,.7);padding:100px 0 40px;font-s
     });
     hero.addEventListener('mouseleave', function(){ slidesEl.style.transform = ''; });
   }
-
-  /* ---------- marquee (zdvojení) ---------- */
-  var mq = document.getElementById('mq'); mq.innerHTML += mq.innerHTML;
 
   /* ---------- reveal + počítadla ---------- */
   function countUp(el){
