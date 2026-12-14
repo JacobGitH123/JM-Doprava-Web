@@ -221,7 +221,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .guar li{font-size:16px;color:rgba(255,255,255,.74);padding:5px 0;line-height:1.45}
 
 /* ===== Vozy: horizontální scroll ===== */
-.fleet{background:#fff;padding-top:140px}
+.fleet{background:#fff;padding:140px 0 40px}
 .fleet-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:44px}
 .fleet-head p{color:var(--muted);margin:0;max-width:40ch}
 .hs .sticky{overflow:hidden}
@@ -246,23 +246,6 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .arrows button:hover{background:var(--ink);color:#fff}
 .arrows svg{width:20px;height:20px}
 .hs.pin .arrows{display:none}
-
-/* ===== Elektro ===== */
-.ev{padding:120px 0 140px}
-.ev-card{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);border-radius:30px;overflow:hidden;background:var(--mist)}
-.ev-card .pic{position:relative;min-height:460px}
-.ev-card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.odo{position:absolute;left:24px;bottom:24px;display:flex;gap:3px;align-items:flex-end}
-.odo span{background:var(--night);color:#fff;font-family:var(--cond);font-weight:700;font-size:40px;line-height:1;padding:8px 10px;border-radius:7px;font-variant-numeric:tabular-nums;min-width:1.05em;text-align:center}
-.odo em{font-style:normal;color:#fff;background:var(--teal-d);font-family:var(--cond);font-weight:700;font-size:20px;padding:6px 10px;border-radius:7px;margin-left:6px}
-.ev-card .txt{padding:60px 58px 54px}
-.ev-card h2{font-size:clamp(42px,4.6vw,68px);margin-bottom:22px}
-.ev-card p{color:var(--muted);font-size:17px}
-details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;font-size:15px}
-summary{cursor:pointer;font-weight:700;color:var(--teal-d)}
-details dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:14px 0 0}
-details dt{font-weight:600}
-details dd{margin:0;color:var(--muted)}
 
 /* ===== Poptávka ===== */
 .order{position:relative;color:#fff;padding:160px 0;isolation:isolate;overflow:hidden;background:var(--night)}
@@ -316,11 +299,10 @@ footer{background:#070F15;color:rgba(255,255,255,.7);padding:100px 0 40px;font-s
 
 /* ===== Responsivita ===== */
 @media (max-width:1080px){
-  .sec-head,.promise-top,.seats-grid,.order-grid,.ev-card{grid-template-columns:minmax(0,1fr);gap:44px}
+  .sec-head,.promise-top,.seats-grid,.order-grid{grid-template-columns:minmax(0,1fr);gap:44px}
   .guar{grid-template-columns:1fr 1fr;row-gap:40px}
   .guar div:nth-child(3){padding-left:0;border-left:0}
   .t1{grid-column:span 12}.t2,.t3{grid-column:span 6}
-  .ev-card .pic{min-height:360px}
   .foot-top{grid-template-columns:1fr 1fr}
   .promise-pic{max-width:520px;margin-left:44px}
   .scroll-hint{display:none}
@@ -347,7 +329,6 @@ footer{background:#070F15;color:rgba(255,255,255,.7);padding:100px 0 40px;font-s
   .wrap{padding:0 20px}
   .sec,.order{padding:96px 0}
   .fleet{padding-top:96px}
-  .ev{padding:80px 0 96px}
   .logo,.logo img{height:36px}
   .hero-inner{padding-top:120px}
   .bento{grid-auto-rows:260px}
@@ -368,8 +349,6 @@ footer{background:#070F15;color:rgba(255,255,255,.7);padding:100px 0 40px;font-s
   .reach-tel{font-size:calc((100vw - 84px)/8.2)}
   .reach-mail{font-size:calc((100vw - 84px)/13.5)}
   .reach-tip ul{grid-template-columns:1fr}
-  .ev-card .txt{padding:36px 24px}
-  .odo span{font-size:30px}
   .foot-top{grid-template-columns:1fr}
   .track{padding:0 20px 24px}
   .slide img{height:auto;aspect-ratio:4/3}
@@ -599,35 +578,6 @@ footer{background:#070F15;color:rgba(255,255,255,.7);padding:100px 0 40px;font-s
   </div>
 </section>
 
-<!-- ============ ELEKTROMOBILITA ============ -->
-<section class="ev" id="elektromobilita">
-  <div class="wrap">
-    <div class="ev-card rv">
-      <div class="pic">
-        <img src="img/elektromobil.jpg" alt="Elektromobil Hyundai Kona EV společnosti JM doprava" loading="lazy">
-        <div class="odo" id="odo" aria-label="160 000 kilometrů"><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><em>km</em></div>
-      </div>
-      <div class="txt">
-        <p class="kicker">Elektromobilita</p>
-        <h2>Jezdíme i na elektřinu</h2>
-        <p>Od roku 2019 máme ve firmě elektromobil Hyundai Kona EV. Najel 160 000 km bez jediného servisního zásahu nebo poruchy. Je tichý, nemusí se řadit a řidiči ho mají rádi.</p>
-        <p>Vyplácí se i ekonomicky a ekologický provoz je pro nás důležitý i jako pro zaměstnavatele.</p>
-        <details>
-          <summary>Projekt podpořený z programu OP PIK</summary>
-          <dl>
-            <dt>Projekt</dt><dd>Elektromobilita – JM doprava s.r.o.</dd>
-            <dt>Program</dt><dd>OP Podnikání a inovace pro konkurenceschopnost, program Nízkouhlíkové technologie, Výzva IV. – Elektromobilita</dd>
-            <dt>Realizace</dt><dd>30. 4. 2019 – 27. 12. 2019, Ústecký kraj</dd>
-            <dt>Způsobilé výdaje</dt><dd>1 elektromobil kategorie M1 – 979 338,84 Kč</dd>
-            <dt>Dotace</dt><dd>330 526,86 Kč</dd>
-            <dt>Popis</dt><dd>Zavedení inovativní technologie čisté mobility (TRL 9), pořízení 1 elektromobilu (BEV) pro vlastní potřebu.</dd>
-          </dl>
-        </details>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ POPTÁVKA ============ -->
 <section class="order on-dark" id="poptavka">
   <div class="order-bg" id="orderbg"><img src="img/flotila-louka.jpg" alt="" loading="lazy"></div>
@@ -692,7 +642,6 @@ footer{background:#070F15;color:rgba(255,255,255,.7);padding:100px 0 40px;font-s
     </div>
     <div class="foot-bottom">
       <span>© <span id="y">2026</span> JM doprava s.r.o.</span>
-      <span>Projekt Elektromobilita byl spolufinancován Evropskou unií z programu OP PIK.</span>
     </div>
   </div>
 </footer>
@@ -765,26 +714,18 @@ footer{background:#070F15;color:rgba(255,255,255,.7);padding:100px 0 40px;font-s
     if(reduce){ el.textContent = to; return; }
     (function f(ts){ if(!t0) t0 = ts; var p = Math.min((ts - t0) / 1400, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if(p < 1) requestAnimationFrame(f); })(performance.now());
   }
-  function odo(){
-    var digits = '160000', spans = document.querySelectorAll('#odo span');
-    spans.forEach(function(s, i){
-      var target = +digits[i], n = 0, total = reduce ? 0 : 10 + i * 4;
-      (function step(){ if(n >= total){ s.textContent = target; return; } s.textContent = n % 10; n++; setTimeout(step, 45); })();
-    });
-  }
   function tmr(el){
     var num = document.getElementById('tnum'), t0 = null;
     if(reduce){ num.textContent = 60; return; }
     setTimeout(function(){ requestAnimationFrame(function f(ts){ if(!t0) t0 = ts; var p = Math.min((ts - t0) / 2400, 1); num.textContent = Math.round(60 * (1 - Math.pow(1 - p, 3))); if(p < 1) requestAnimationFrame(f); }); }, 300);
   }
-  var targets = document.querySelectorAll('.rv,.rv-img,[data-count],#odo,#timer');
+  var targets = document.querySelectorAll('.rv,.rv-img,[data-count],#timer');
   if('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(es){
       es.forEach(function(e){
         if(!e.isIntersecting) return;
         var el = e.target; el.classList.add('in'); io.unobserve(el);
         if(el.dataset.count) countUp(el);
-        if(el.id === 'odo') odo();
         if(el.id === 'timer') tmr(el);
       });
     }, {threshold:.15, rootMargin:'0px 0px -6% 0px'});
@@ -792,7 +733,7 @@ footer{background:#070F15;color:rgba(255,255,255,.7);padding:100px 0 40px;font-s
   } else {
     targets.forEach(function(t){ t.classList.add('in'); });
     document.querySelectorAll('[data-count]').forEach(function(el){ el.textContent = el.dataset.count; });
-    document.getElementById('tnum').textContent = 60; odo();
+    document.getElementById('tnum').textContent = 60;
   }
 
   /* ---------- kolik vás jede ---------- */
